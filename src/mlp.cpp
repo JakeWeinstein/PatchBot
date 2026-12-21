@@ -16,19 +16,19 @@ class MLP: public subModel{
         layers.push_back(layer);
     }
 
-    Matrix forward(Matrix input){
+    Matrix forward(Matrix& input) override{
         for (mlpLayer& layer:layers){
             input = layer.forward(input);
         }
         return input;
     }
-    Matrix backward(Matrix correct,float eta){
+    Matrix backward(Matrix& correct,float eta) override{
         for (int i=layers.size()-1;i>=0;i--){
             correct = layers[i].backward(correct,eta);
         }
         return correct;
     }
-    float calculateCrossEntropy(size_t correctIndex, const Matrix& predicted){
-        return -std::logf(predicted.mat[(predicted.rows-1)*predicted.cols + correctIndex]);
+    float calculateCrossEntropy(size_t correctIndex, const Matrix& predicted) override{
+        std::__throw_runtime_error("calculating loss directly in MLP");
     }
 };

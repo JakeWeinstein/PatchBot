@@ -25,6 +25,10 @@ class Matrix{
     float operator[](size_t r, size_t c) const{
         return mat[cols*r+c];
     }
+    Matrix(std::vector<float> mat):
+    rows(1),
+    cols(mat.size()),
+    mat(mat){}
 };
 class Vec{
     public:

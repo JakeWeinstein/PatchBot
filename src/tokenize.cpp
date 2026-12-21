@@ -6,6 +6,7 @@
 #include<unordered_map>
 #include <cctype>
 #include<print>
+#include "mathhelp.cpp"
 
 //Dedup whole dataset
 //Split on spaces or special characters
@@ -55,6 +56,9 @@ class TokenMap{
                         addToken(std::string(1,c));
                     }
                 }
+                if (inAWord){
+                    addToken(currWord);
+                }
             }
         }
         std::size_t wordToID(std::string word){
@@ -63,8 +67,8 @@ class TokenMap{
             }
             std::__throw_runtime_error("encoding non-token");
         }
-        std::vector<size_t> encode(std::string inStr){
-            std::vector<size_t> encodedVec = std::vector<size_t>();
+        Matrix encode(std::string inStr){
+            std::vector<float> encodedVec = std::vector<float>();
             bool inAWord = false;
             std::string currWord = "";
             for (const char c: inStr){
@@ -74,17 +78,21 @@ class TokenMap{
                 }else{//Non alpha character
                     if (inAWord){
                         inAWord=false;
-                        encodedVec.push_back(wordToID(currWord));
+                        encodedVec.push_back((float)wordToID(currWord));
                         currWord = "";
                     }
-                encodedVec.push_back(wordToID(std::string(1,c)));
+                encodedVec.push_back((float)wordToID(std::string(1,c)));
                 }
             }
+            if (inAWord){
+                encodedVec.push_back((float)wordToID(currWord));
+            }
+            return Matrix(encodedVec);
         }
-        std::string decode(std::vector<size_t> tokenIDs){
+        std::string decode(Matrix tokenIDs){
             std::string outStr="";
-            for (size_t ID:tokenIDs){
-                outStr.append(tokenToWord[ID]);
+            for (float ID:tokenIDs.mat){
+                outStr.append(tokenToWord[(size_t)ID]);
             }
             return outStr;
         }

@@ -8,7 +8,6 @@
 
 enum class ActivationType{
     none,
-    softmax,
     relu,
     tanh,
     gelu
@@ -66,21 +65,7 @@ class mlpLayer{
             }
             case ActivationType::none:
                 break;
-            case ActivationType::softmax:
-                //fill in softmax here
-                auto maxel = std::max_element(layerOut.mat.begin(),layerOut.mat.end());
-                float maxval = *maxel;
-                float expsum = 0;
-                for (float& val:layerOut.mat){
-                    val = std::exp(val-maxval);
-                    expsum+=val;
-                }
-                for (float& val:layerOut.mat){
-                    val/=expsum;
-                }
-                break;
-            }
-            
+        }
         return layerOut;
     }
     Matrix backward(Matrix& backOut,const float eta){
@@ -97,12 +82,6 @@ class mlpLayer{
                 break;
             }
             case ActivationType::none:{
-                break;
-            }
-            case ActivationType::softmax:{
-                for (size_t i=0;i<backOut.mat.size();i++){
-                    backOut.mat[i] = layerOut.mat[i]-backOut.mat[i];
-                }
                 break;
             }
             default:
