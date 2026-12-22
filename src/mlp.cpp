@@ -10,7 +10,10 @@ class MLP: public subModel{
     std::vector<mlpLayer> layers;
 
     public:
-    MLP() = default;
+    MLP(size_t inDim, size_t projDim, std::mt19937& gen){
+        layers.emplace_back(inDim,projDim,ActivationType::gelu,gen);
+        layers.emplace_back(projDim,inDim,ActivationType::none,gen);
+    }
 
     void addLayer(mlpLayer& layer){
         layers.push_back(layer);
@@ -27,8 +30,5 @@ class MLP: public subModel{
             correct = layers[i].backward(correct,eta);
         }
         return correct;
-    }
-    float calculateCrossEntropy(size_t correctIndex, const Matrix& predicted) override{
-        std::__throw_runtime_error("calculating loss directly in MLP");
     }
 };

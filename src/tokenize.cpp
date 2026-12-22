@@ -67,8 +67,8 @@ class TokenMap{
             }
             std::__throw_runtime_error("encoding non-token");
         }
-        Matrix encode(std::string inStr){
-            std::vector<float> encodedVec = std::vector<float>();
+        std::vector<size_t> encode(std::string inStr){
+            std::vector<size_t> encodedVec = std::vector<size_t>();
             bool inAWord = false;
             std::string currWord = "";
             for (const char c: inStr){
@@ -78,21 +78,21 @@ class TokenMap{
                 }else{//Non alpha character
                     if (inAWord){
                         inAWord=false;
-                        encodedVec.push_back((float)wordToID(currWord));
+                        encodedVec.push_back(wordToID(currWord));
                         currWord = "";
                     }
-                encodedVec.push_back((float)wordToID(std::string(1,c)));
+                encodedVec.push_back(wordToID(std::string(1,c)));
                 }
             }
             if (inAWord){
                 encodedVec.push_back((float)wordToID(currWord));
             }
-            return Matrix(encodedVec);
+            return encodedVec;
         }
-        std::string decode(Matrix tokenIDs){
+        std::string decode(std::vector<size_t> tokenIDs){
             std::string outStr="";
-            for (float ID:tokenIDs.mat){
-                outStr.append(tokenToWord[(size_t)ID]);
+            for (size_t ID:tokenIDs){
+                outStr.append(tokenToWord[ID]);
             }
             return outStr;
         }
